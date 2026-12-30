@@ -9,7 +9,6 @@ except ModuleNotFoundError:  # Python < 3.11
 
 from packaging.specifiers import SpecifierSet
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -22,9 +21,9 @@ def _httpx_spec() -> str:
 def test_httpx_constraint_allows_modern_minor_versions():
     """`^0.23.0` means >=0.23.0,<0.24.0 and conflicts with newer nonebot stacks."""
     raw = _httpx_spec()
-    assert not raw.startswith("^"), (
-        f"httpx still uses poetry caret {raw!r}; expected a lower-bound like >=0.23.0"
-    )
+    assert not raw.startswith(
+        "^"
+    ), f"httpx still uses poetry caret {raw!r}; expected a lower-bound like >=0.23.0"
     spec = SpecifierSet(raw)
     assert "0.23.0" in spec
     assert "0.24.0" in spec
